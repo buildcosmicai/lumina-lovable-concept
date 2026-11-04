@@ -19,6 +19,7 @@ import { Route as PartnersRouteImport } from './routes/partners'
 import { Route as PlaylistsRouteImport } from './routes/playlists'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as PulseRouteImport } from './routes/pulse'
+import { Route as RoomBookingRouteImport } from './routes/room-booking'
 import { Route as RoomPreviewRouteImport } from './routes/room-preview'
 import { Route as SchedulesRouteImport } from './routes/schedules'
 import { Route as ScreensRouteImport } from './routes/screens'
@@ -87,6 +88,11 @@ const ProfileRoute = ProfileRouteImport.update({
 const PulseRoute = PulseRouteImport.update({
   id: '/pulse',
   path: '/pulse',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoomBookingRoute = RoomBookingRouteImport.update({
+  id: '/room-booking',
+  path: '/room-booking',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RoomPreviewRoute = RoomPreviewRouteImport.update({
@@ -198,6 +204,7 @@ export interface FileRoutesByFullPath {
   '/playlists': typeof PlaylistsRoute
   '/profile': typeof ProfileRoute
   '/pulse': typeof PulseRoute
+  '/room-booking': typeof RoomBookingRoute
   '/room-preview': typeof RoomPreviewRoute
   '/schedules': typeof SchedulesRoute
   '/screens': typeof ScreensRouteWithChildren
@@ -227,6 +234,7 @@ export interface FileRoutesByTo {
   '/playlists': typeof PlaylistsRoute
   '/profile': typeof ProfileRoute
   '/pulse': typeof PulseRoute
+  '/room-booking': typeof RoomBookingRoute
   '/room-preview': typeof RoomPreviewRoute
   '/schedules': typeof SchedulesRoute
   '/sign-in': typeof SignInRoute
@@ -256,6 +264,7 @@ export interface FileRoutesById {
   '/playlists': typeof PlaylistsRoute
   '/profile': typeof ProfileRoute
   '/pulse': typeof PulseRoute
+  '/room-booking': typeof RoomBookingRoute
   '/room-preview': typeof RoomPreviewRoute
   '/schedules': typeof SchedulesRoute
   '/screens': typeof ScreensRouteWithChildren
@@ -289,6 +298,7 @@ export interface FileRouteTypes {
     | '/playlists'
     | '/profile'
     | '/pulse'
+    | '/room-booking'
     | '/room-preview'
     | '/schedules'
     | '/screens'
@@ -318,6 +328,7 @@ export interface FileRouteTypes {
     | '/playlists'
     | '/profile'
     | '/pulse'
+    | '/room-booking'
     | '/room-preview'
     | '/schedules'
     | '/sign-in'
@@ -346,6 +357,7 @@ export interface FileRouteTypes {
     | '/playlists'
     | '/profile'
     | '/pulse'
+    | '/room-booking'
     | '/room-preview'
     | '/schedules'
     | '/screens'
@@ -378,6 +390,7 @@ export interface RootRouteChildren {
   PlaylistsRoute: typeof PlaylistsRoute
   ProfileRoute: typeof ProfileRoute
   PulseRoute: typeof PulseRoute
+  RoomBookingRoute: typeof RoomBookingRoute
   RoomPreviewRoute: typeof RoomPreviewRoute
   SchedulesRoute: typeof SchedulesRoute
   ScreensRoute: typeof ScreensRouteWithChildren
@@ -458,6 +471,13 @@ declare module '@tanstack/react-router' {
       path: '/pulse'
       fullPath: '/pulse'
       preLoaderRoute: typeof PulseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/room-booking': {
+      id: '/room-booking'
+      path: '/room-booking'
+      fullPath: '/room-booking'
+      preLoaderRoute: typeof RoomBookingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/room-preview': {
@@ -676,6 +696,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlaylistsRoute: PlaylistsRoute,
   ProfileRoute: ProfileRoute,
   PulseRoute: PulseRoute,
+  RoomBookingRoute: RoomBookingRoute,
   RoomPreviewRoute: RoomPreviewRoute,
   SchedulesRoute: SchedulesRoute,
   ScreensRoute: ScreensRouteWithChildren,
