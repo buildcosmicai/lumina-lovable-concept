@@ -12,8 +12,8 @@
 - [x] Verify photo previews, saved layouts and room-specific photo selection.
 
 # Screen settings
-- [ ] Add Settings → Screen settings with weekly group operating schedules, workspace/room logos and player defaults.
-- [ ] Connect saved branding to the Meridian booking preview and verify editing, uploads, inheritance and reload.
+- [x] Add Settings → Screen settings with weekly group operating schedules, workspace/room logos and player defaults.
+- [x] Connect saved branding to the Meridian booking preview and verify editing, uploads, inheritance and reload.
 
 # Room connectors
 - [x] Add Settings → Integrations → Room Connectors with Google and Microsoft setup guides.
