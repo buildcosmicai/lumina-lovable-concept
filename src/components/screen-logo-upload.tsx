@@ -3,7 +3,7 @@ import { Upload, Trash2, Image } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { validateLogo } from '@/lib/screen-settings';
 
-export function ScreenLogoUpload({ label, value, onChange, dark = false }: { label: string; value?: string; onChange: (value?: string) => void; dark?: boolean }) {
+export function ScreenLogoUpload({ label, value, onChange, dark = false }: { label: string; value?: string | undefined; onChange: (value?: string) => void; dark?: boolean }) {
   const input = useRef<HTMLInputElement>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);

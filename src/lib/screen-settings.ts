@@ -3,7 +3,7 @@ import { SCREEN_GROUPS } from './publish-targets';
 export const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] as const;
 export type OperatingDay = { enabled: boolean; start: string; end: string };
 export type OperatingSchedule = { days: OperatingDay[]; outside: 'off' | 'dim' | 'continue' };
-export type LogoPair = { light?: string; dark?: string };
+export type LogoPair = { light?: string | undefined; dark?: string | undefined };
 export type ScreenSettings = {
   timezone: string;
   schedule: OperatingSchedule;
