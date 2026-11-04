@@ -683,3 +683,4 @@
 .booking-lockout p { color:var(--bp-muted); font-size:16px; }
 .booking-lockout .booking-secondary { min-width:120px; }
 @media (max-width:1100px) { .booking-sheet { padding:16px; } .booking-sheet-date { min-width:0; font-size:16px; } }
+.booking-sheet-modal>button:last-child { display:none; }
