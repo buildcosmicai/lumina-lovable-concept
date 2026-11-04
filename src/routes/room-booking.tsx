@@ -20,6 +20,10 @@ function RoomBookingPreview(){
   const [pin,setPin]=useState(false);
   const [booking,setBooking]=useState(true);
   const [full,setFull]=useState(false);
+  const [workspaceLogo,setWorkspaceLogo]=useState<string|null>(null);
+  const [roomLogo,setRoomLogo]=useState<string|null>(null);
+  const logo = roomLogo ?? workspaceLogo;
+  const pickLogo = (setter:(url:string|null)=>void) => (event:React.ChangeEvent<HTMLInputElement>) => { const file=event.target.files?.[0]; if(file) setter(URL.createObjectURL(file)); event.target.value=''; };
   const stageRef=useRef<HTMLDivElement>(null);
   const [scale,setScale]=useState(1);
   useEffect(()=>{
