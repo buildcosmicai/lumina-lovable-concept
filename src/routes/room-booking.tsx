@@ -4,12 +4,15 @@ import { ArrowLeft, Maximize, Moon, Sun, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { RoomBookingPanel } from '@/components/room-booking-panel';
 import { PANEL_SCENARIOS, type PanelScenario } from '@/lib/room-booking';
+import { useScreenSettings } from '@/lib/use-screen-settings';
+import { resolveScreenLogo } from '@/lib/screen-settings';
 
 export const Route = createFileRoute('/room-booking')({
   head:()=>({meta:[{title:'Meridian room panel booking — Lumina DXP'},{name:'description',content:'Explore Meridian touch booking states with Android implementation notes.'},{property:'og:title',content:'Meridian room panel booking — Lumina DXP'},{property:'og:description',content:'Landscape room booking, extension and release designs in light and dark.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),
   component: RoomBookingPreview,
 });
 function RoomBookingPreview(){
+  const { settings, ready } = useScreenSettings();
   const theme = 'meridian' as const;
   const [appearance,setAppearance]=useState<'light'|'dark'>('dark');
   const [scenario,setScenario]=useState<PanelScenario>('free');
@@ -22,7 +25,8 @@ function RoomBookingPreview(){
   const [full,setFull]=useState(false);
   const [workspaceLogo,setWorkspaceLogo]=useState<string|null>(null);
   const [roomLogo,setRoomLogo]=useState<string|null>(null);
-  const logo = roomLogo ?? workspaceLogo;
+  const logo = roomLogo ?? workspaceLogo ?? resolveScreenLogo(settings, 'ms-forum', appearance);
+  useEffect(() => { if (ready) { setUse24h(settings.use24h); setPrivacy(settings.privacy); } }, [ready, settings.use24h, settings.privacy]);
   const pickLogo = (setter:(url:string|null)=>void) => (event:React.ChangeEvent<HTMLInputElement>) => { const file=event.target.files?.[0]; if(file) setter(URL.createObjectURL(file)); event.target.value=''; };
   const stageRef=useRef<HTMLDivElement>(null);
   const [scale,setScale]=useState(1);

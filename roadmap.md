@@ -11,6 +11,10 @@
 - [x] Add customer room-photo upload, replacement and removal for Panorama and Prism.
 - [x] Verify photo previews, saved layouts and room-specific photo selection.
 
+# Screen settings
+- [x] Add Settings → Screen settings with weekly group operating schedules, workspace/room logos and player defaults.
+- [x] Connect saved branding to the Meridian booking preview and verify editing, uploads, inheritance and reload.
+
 # Room connectors
 - [x] Add Settings → Integrations → Room Connectors with Google and Microsoft setup guides.
 - [x] Add private saved credentials, verification, room discovery and managed-room selection.
