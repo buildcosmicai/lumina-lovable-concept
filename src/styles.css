@@ -667,12 +667,6 @@
 .booking-sheet-week h3 { font-size:14px; font-family:var(--font-mono); color:var(--bp-muted); margin-bottom:8px; }
 .booking-sheet-week .booking-sheet-event h3 { font-size:15px; font-family:var(--font-body); color:var(--bp-ink); margin-bottom:0; }
 .booking-sheet-week .booking-sheet-event p { font-size:13px; }
-.booking-sheet-month { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
-.booking-sheet-month>span { text-align:center; font-size:12px; color:var(--bp-muted); font-family:var(--font-mono); padding:4px 0; }
-.booking-sheet-day { min-height:48px; font-size:16px; }
-.booking-sheet-day.selected { border:2px solid var(--bp-signal,var(--bp-free)); }
-.booking-sheet-day:disabled { opacity:.3; }
-.booking-sheet-chosen { font-size:18px; margin-top:8px; }
 .booking-sheet-info { display:flex; flex-direction:column; gap:16px; padding-top:8px; }
 .booking-sheet-info p { display:flex; align-items:center; gap:12px; font-size:20px; color:var(--bp-ink); }
 .booking-sheet-info svg { width:24px; height:24px; color:var(--bp-muted); }
