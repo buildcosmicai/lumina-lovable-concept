@@ -1,6 +1,6 @@
 import type { MeetingEvent } from './meeting-rooms';
 
-export type PanelTheme = 'atelier' | 'orbit' | 'meridian';
+export type PanelTheme = 'meridian';
 export type BookingAction = 'book' | 'extend' | 'end';
 export const PANEL_SCENARIOS = [
   ['free', 'Free · bookable'], ['short', 'Free · 20 minutes'], ['disabled', 'Booking switched off'],
@@ -11,7 +11,7 @@ export const PANEL_SCENARIOS = [
   ['server-disabled', 'Permission removed'],
 ] as const;
 export type PanelScenario = typeof PANEL_SCENARIOS[number][0];
-export type PanelRoom = { now: number; next: number; current?: MeetingEvent; enabled: boolean; withinHours: boolean; online: boolean };
+export type PanelRoom = { now: number; next: number; current?: MeetingEvent | undefined; enabled: boolean; withinHours: boolean; online: boolean };
 export function scenarioRoom(scenario: PanelScenario): PanelRoom {
   const busy = ['busy', 'back-to-back', 'confirm', 'server-disabled'].includes(scenario);
   return { now: 810, next: scenario === 'short' ? 830 : scenario === 'limited' ? 820 : scenario === 'soon' ? 815 : scenario === 'back-to-back' ? 870 : 900,
