@@ -38,4 +38,7 @@
 - [x] Narrow the booking preview and Android handoff to Meridian only, as requested.
 - [x] Add all booking states in Meridian, light and dark, using local preview interactions.
 - [x] Verify booking, extension, release, PIN, conflict and offline behaviour at landscape tablet and phone sizes.
-- [x] Provide Android component sizing and assumptions without claiming live calendar writes.
+- [x] Provide Android component sizing and assumptions without claiming live calendar writes.- [x] Round 2: booking-off baseline renders plain Meridian with no action strip or reason text.
+- [x] Round 2: split busy state into panel-booked (Extend/End early) and calendar-booked (quiet note).
+- [x] Round 2: rebuild Timetable and Information as Meridian-style full-screen panels with bounded navigation and auto-close.
+- [x] Round 2: add PIN lockout after three wrong attempts with a 60-second countdown; update Android handoff.
