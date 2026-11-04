@@ -33,3 +33,8 @@
 # Lumina Help
 - [x] Add searchable platform articles, topic filtering and dedicated article pages.
 - [x] Add Help navigation and verify search, article reading, reload and return navigation.
+
+# Touch room-panel booking
+- [ ] Add all booking states in Atelier, Orbit and Meridian, light and dark, using local preview interactions.
+- [ ] Verify booking, extension, release, PIN, conflict and offline behaviour at landscape tablet and phone sizes.
+- [ ] Provide Android component sizing and assumptions without claiming live calendar writes.
