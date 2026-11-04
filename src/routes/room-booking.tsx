@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { ArrowLeft, Maximize, Moon, Sun, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { RoomBookingPanel } from '@/components/room-booking-panel';
@@ -14,7 +14,7 @@ function RoomBookingPreview(){
   const [appearance,setAppearance]=useState<'light'|'dark'>('dark');
   const [scenario,setScenario]=useState<PanelScenario>('free');
   const [provider,setProvider]=useState('Google Workspace');
-  const [device,setDevice]=useState('tablet');
+  const [device,setDevice]=useState('wall');
   const [use24h,setUse24h]=useState(true);
   const [privacy,setPrivacy]=useState(false);
   const [pin,setPin]=useState(false);
