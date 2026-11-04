@@ -37,6 +37,7 @@ import { Route as ScreensScreenIdRouteImport } from './routes/screens.$screenId'
 import { Route as SettingsIndexRouteImport } from './routes/settings.index'
 import { Route as SettingsIntegrationsRouteImport } from './routes/settings.integrations'
 import { Route as SettingsPlanRouteImport } from './routes/settings.plan'
+import { Route as SettingsScreensRouteImport } from './routes/settings.screens'
 import { Route as SettingsIntegrationsIndexRouteImport } from './routes/settings.integrations.index'
 import { Route as SettingsIntegrationsRoomConnectorsRouteImport } from './routes/settings.integrations.room-connectors'
 
@@ -180,6 +181,11 @@ const SettingsPlanRoute = SettingsPlanRouteImport.update({
   path: '/plan',
   getParentRoute: () => SettingsRoute,
 } as any)
+const SettingsScreensRoute = SettingsScreensRouteImport.update({
+  id: '/screens',
+  path: '/screens',
+  getParentRoute: () => SettingsRoute,
+} as any)
 const SettingsIntegrationsIndexRoute =
   SettingsIntegrationsIndexRouteImport.update({
     id: '/',
@@ -218,6 +224,7 @@ export interface FileRoutesByFullPath {
   '/screens/$screenId': typeof ScreensScreenIdRoute
   '/settings/integrations': typeof SettingsIntegrationsRouteWithChildren
   '/settings/plan': typeof SettingsPlanRoute
+  '/settings/screens': typeof SettingsScreensRoute
   '/assistant/': typeof AssistantIndexRoute
   '/help/': typeof HelpIndexRoute
   '/screens/': typeof ScreensIndexRoute
@@ -245,6 +252,7 @@ export interface FileRoutesByTo {
   '/room-preview/timetable': typeof RoomPreviewTimetableRoute
   '/screens/$screenId': typeof ScreensScreenIdRoute
   '/settings/plan': typeof SettingsPlanRoute
+  '/settings/screens': typeof SettingsScreensRoute
   '/assistant': typeof AssistantIndexRoute
   '/help': typeof HelpIndexRoute
   '/screens': typeof ScreensIndexRoute
@@ -278,6 +286,7 @@ export interface FileRoutesById {
   '/screens/$screenId': typeof ScreensScreenIdRoute
   '/settings/integrations': typeof SettingsIntegrationsRouteWithChildren
   '/settings/plan': typeof SettingsPlanRoute
+  '/settings/screens': typeof SettingsScreensRoute
   '/assistant/': typeof AssistantIndexRoute
   '/help/': typeof HelpIndexRoute
   '/screens/': typeof ScreensIndexRoute
@@ -312,6 +321,7 @@ export interface FileRouteTypes {
     | '/screens/$screenId'
     | '/settings/integrations'
     | '/settings/plan'
+    | '/settings/screens'
     | '/assistant/'
     | '/help/'
     | '/screens/'
@@ -339,6 +349,7 @@ export interface FileRouteTypes {
     | '/room-preview/timetable'
     | '/screens/$screenId'
     | '/settings/plan'
+    | '/settings/screens'
     | '/assistant'
     | '/help'
     | '/screens'
@@ -371,6 +382,7 @@ export interface FileRouteTypes {
     | '/screens/$screenId'
     | '/settings/integrations'
     | '/settings/plan'
+    | '/settings/screens'
     | '/assistant/'
     | '/help/'
     | '/screens/'
@@ -599,6 +611,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SettingsPlanRouteImport
       parentRoute: typeof SettingsRoute
     }
+    '/settings/screens': {
+      id: '/settings/screens'
+      path: '/screens'
+      fullPath: '/settings/screens'
+      preLoaderRoute: typeof SettingsScreensRouteImport
+      parentRoute: typeof SettingsRoute
+    }
     '/settings/integrations/': {
       id: '/settings/integrations/'
       path: '/'
@@ -672,12 +691,14 @@ const SettingsIntegrationsRouteWithChildren =
 interface SettingsRouteChildren {
   SettingsIntegrationsRoute: typeof SettingsIntegrationsRouteWithChildren
   SettingsPlanRoute: typeof SettingsPlanRoute
+  SettingsScreensRoute: typeof SettingsScreensRoute
   SettingsIndexRoute: typeof SettingsIndexRoute
 }
 
 const SettingsRouteChildren: SettingsRouteChildren = {
   SettingsIntegrationsRoute: SettingsIntegrationsRouteWithChildren,
   SettingsPlanRoute: SettingsPlanRoute,
+  SettingsScreensRoute: SettingsScreensRoute,
   SettingsIndexRoute: SettingsIndexRoute,
 }
 
