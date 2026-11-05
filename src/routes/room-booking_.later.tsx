@@ -5,10 +5,10 @@ import { PANEL_SCENARIOS, type PanelScenario } from '@/lib/room-booking';
 
 export const Route = createFileRoute('/room-booking_/later')({
   validateSearch: (search: Record<string, unknown>) => ({
-    scenario: PANEL_SCENARIOS.some(([id])=>id===search.scenario) ? search.scenario as PanelScenario : 'free' as PanelScenario,
-    appearance: search.appearance === 'light' ? 'light' as const : 'dark' as const,
-    privacy: search.privacy === true || search.privacy === 'true', pin: search.pin === true || search.pin === 'true',
-    use24h: search.use24h !== false && search.use24h !== 'false', booking: search.booking !== false && search.booking !== 'false',
+    scenario: PANEL_SCENARIOS.some(([id])=>id===search['scenario']) ? search['scenario'] as PanelScenario : 'free' as PanelScenario,
+    appearance: search['appearance'] === 'light' ? 'light' as const : 'dark' as const,
+    privacy: search['privacy'] === true || search['privacy'] === 'true', pin: search['pin'] === true || search['pin'] === 'true',
+    use24h: search['use24h'] !== false && search['use24h'] !== 'false', booking: search['booking'] !== false && search['booking'] !== 'false',
   }),
   head:()=>({meta:[{title:'Book Forum for later — Meridian · Lumina'},{name:'description',content:'Seven-day touch booking preview with availability, time selection and room PIN confirmation.'},{property:'og:title',content:'Book Forum for later — Meridian · Lumina'},{property:'og:description',content:'Choose a free meeting-room slot today or within the next six days.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),
   component: LaterBooking,
