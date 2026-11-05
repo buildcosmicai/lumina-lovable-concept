@@ -39,6 +39,8 @@
 - [x] Add Help navigation and verify search, article reading, reload and return navigation.
 
 # Touch room-panel booking
+- [ ] Add Book for later with a seven-day touch timeline, synchronized steppers, booking limits and shared PIN keypad.
+- [ ] Verify future-booking success, conflict, race, permission, offline and privacy states; update Android handoff.
 - [x] Narrow the booking preview and Android handoff to Meridian only, as requested.
 - [x] Add all booking states in Meridian, light and dark, using local preview interactions.
 - [x] Verify booking, extension, release, PIN, conflict and offline behaviour at landscape tablet and phone sizes.
