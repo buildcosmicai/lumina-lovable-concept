@@ -1,0 +1,8 @@
+import { Delete, Lock } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { PIN_ATTEMPT_LIMIT } from '@/lib/room-booking';
+
+export function RoomPinKeypad({ pin, wrong, attempts, lockRemain, onDigit, onDelete, onCancel }: { pin: string; wrong: boolean; attempts: number; lockRemain: number; onDigit: (digit: string) => void; onDelete: () => void; onCancel: () => void }) {
+  if (lockRemain > 0) return <div className="booking-lockout" role="alert"><Lock/><strong>Too many attempts. Try again in 1 minute.</strong><p aria-live="polite">Keypad locked · resets in {lockRemain} seconds</p><Button id="booking-safe" className="booking-secondary" onClick={onCancel}>Close</Button></div>;
+  return <><div className="booking-pin-value" aria-label={`${pin.length} of 4 digits entered`}>{[0,1,2,3].map(i=><i key={i} className={pin.length>i?'filled':''}/>)}</div><p className="booking-pin-error" role="status">{wrong?`Wrong PIN. ${PIN_ATTEMPT_LIMIT-attempts} ${PIN_ATTEMPT_LIMIT-attempts===1?'attempt':'attempts'} left.`:' '}</p><div className="booking-pin-pad">{[1,2,3,4,5,6,7,8,9].map(n=><Button className="booking-secondary" key={n} onClick={()=>onDigit(String(n))}>{n}</Button>)}<Button id="booking-safe" className="booking-secondary" onClick={onCancel}>Cancel</Button><Button className="booking-secondary" onClick={()=>onDigit('0')}>0</Button><Button className="booking-secondary" aria-label="Delete digit" onClick={onDelete}><Delete/></Button></div></>;
+}
