@@ -43,7 +43,20 @@ Phone: 16 dp margins, 16 dp columns, 8 dp controls. Room 40 sp; message 32 sp; s
 ## Calendar contract
 Google Workspace first; Microsoft 365 shares the UI. Revalidate room permission and calendar availability immediately before each write. Book begins now; length must fit before next event. Extend adds exactly 15 minutes with no overlap, and is offered only for meetings the panel created. End releases the current event only after confirmation, and only for panel-created meetings. Booking is connection-dependent and never queued. Use optimistic concurrency/provider conflict responses, then read the calendar back to confirm. Optional PIN must be validated by a trusted service, never stored as plaintext or validated on-device. Default: no PIN. Status information is last-known when offline, explicitly labelled.
 
-Panel event title: Booked at panel; organizer omitted. Apply room privacy to every current/next/timetable event. No attendees, titles, notes, recurrence or future slot entry. Use room-selected 12/24-hour format and timezone.
+Panel event title: Booked at panel; organizer omitted. Apply room privacy to every current/next/timetable event. No attendees, titles, notes or recurrence. Use room-selected 12/24-hour format and timezone.
+
+## Book for later
+Entry sits next to Timetable. Opens /room-booking/later as a full-screen 1920 × 1080 touch page; no keyboard. Review shell clearly labels the local simulation; bookings persist only in this browser tab's demo session and read back in the shared timetable. No provider writes.
+
+- Date strip: exactly seven dates, today to +6. Today is the default; never allow a further date.
+- Daily timeline: meetings and out-of-hours areas blocked, free gaps visible, start/end handles at least 56 × 72 px. Drag snaps to 5 minutes. Start hour/minute and end hour/minute steppers (72 × 72 px) update the same selection, with a live duration.
+- Limits: 5 minutes minimum, 240 minutes maximum. Start cannot be in the past. Entire booking must fall inside room working hours, including room-local timezone and per-day closures supplied by the connected service. Demo hours are 08:00–18:00 on every date, not customer operating hours.
+- Conflicts disable Confirm and show clashing meeting times. Private events show Reserved meeting; busy-only rooms show Busy everywhere. Nearest free slot retains duration, searching the selected day within working hours and not in the past. If none fits, disable that action.
+- Confirm (minimum 340 × 96 px) rechecks permission, connectivity, working hours and latest calendar events, then asks for the same optional PIN as immediate booking. No PIN configured means no keypad. Recheck again after PIN before writing; handle provider concurrency atomically where supported, then read back. PIN keypad, attempt limit and lockout are shared with immediate booking.
+- States: available selection, conflict, PIN, working, success, someone just booked it, not allowed, offline. Review's Conflict scenario simulates another booking arriving on Confirm; Offline and Permission removed simulate those failures. Never queue an offline booking.
+- Cancel leaves the unfinished form; Done leaves success. Neither cancels an existing booking. Future bookings have no cancellation control on the panel; cancel in the calendar.
+
+Android implementation must supply fresh room-local today/current time, per-day working hours and calendar data. The preview uses the same fixed sample date/time as the immediate booking page. Live PIN enforcement, permission checks and collision prevention require the connected booking service.
 
 ## PIN lockout
 Three wrong PIN attempts lock the keypad for 60 seconds. The lockout screen says "Too many attempts. Try again in 1 minute." with a visible countdown; the keypad is disabled and resets on its own when the countdown ends. The demo PIN (1234) is for review only. The attempt counter and lockout are enforced by the server alongside PIN validation, so a device restart cannot bypass them.

@@ -24,3 +24,4 @@
 - Approved room-viewer designs use the shared meeting-state display in the library and editor; their timetable dialogs reuse the selected room's events and privacy settings to avoid unrelated sample agendas.
 - Touch booking proposals use a standalone room-booking route and shared client-safe policy functions; local state simulations never imply provider writes or alter existing library templates.
 - Screen settings use a shared browser-only preference store and group inheritance rules; the Meridian booking preview consumes saved appearance-specific branding without implying device deployment.
+- Future booking uses a separate full-screen route, shared client-safe slot policies, shared PIN keypad and session-only demo events reused by the timetable; simulation must never imply calendar writes.
