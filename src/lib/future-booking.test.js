@@ -1,0 +1,22 @@
+import { describe, test, expect } from 'bun:test';
+import { validateFutureSlot, nearestFreeSlot, snapMinutes, futureTitle, needsRoomPin, recheckFutureSlot, DEMO_HOURS } from './future-booking.ts';
+import { scenarioRoom } from './room-booking.ts';
+const valid = { day:0, start:810, end:840 };
+const check = (slot, events=[], hours=DEMO_HOURS) => validateFutureSlot(slot,810,hours,events);
+describe('Future booking policies',()=>{
+  test('dates stop at today plus six',()=>{expect(check({...valid,day:6})).toBeNull();expect(check({...valid,day:7})).not.toBeNull();expect(check({...valid,day:-1})).not.toBeNull()});
+  test('five-minute minimum',()=>{expect(check({...valid,end:815})).toBeNull();expect(check({...valid,end:810})).not.toBeNull()});
+  test('four-hour maximum',()=>{expect(check({...valid,end:1050})).toBeNull();expect(check({...valid,end:1055})).not.toBeNull()});
+  test('past start is rejected only today',()=>{expect(check({...valid,start:805})).not.toBeNull();expect(check({...valid,day:1,start:805})).toBeNull()});
+  test('both boundaries remain inside hours',()=>{expect(check({day:1,start:475,end:500})).not.toBeNull();expect(check({day:1,start:1070,end:1085})).not.toBeNull();expect(check({day:1,start:480,end:485})).toBeNull()});
+  test('closed day is blocked',()=>expect(check(valid,[],null)).not.toBeNull());
+  test('drag snaps to five minutes and unsnapped slots cannot confirm',()=>{expect(snapMinutes(812)).toBe(810);expect(snapMinutes(813)).toBe(815);expect(check({...valid,start:811})).not.toBeNull()});
+  test('overlaps blocked but adjacent intervals allowed',()=>{const events=[{...valid,id:'existing',title:'Secret',start:840,end:900}];expect(check({...valid,end:845},events).clash.id).toBe('existing');expect(check(valid,events)).toBeNull()});
+  test('nearest gap retains length and avoids past and clashes',()=>{const events=[{...valid,id:'busy',title:'Busy',start:810,end:900}];expect(nearestFreeSlot(valid,810,DEMO_HOURS,events)).toEqual({day:0,start:900,end:930})});
+  test('no gap returns null',()=>expect(nearestFreeSlot(valid,810,DEMO_HOURS,[{day:0,start:480,end:1080}])).toBeNull());
+  test('privacy hides other titles',()=>{expect(futureTitle({title:'Secret',private:true},false)).toBe('Reserved meeting');expect(futureTitle({title:'Secret'},true)).toBe('Busy')});
+  test('PIN matches immediate booking requirements',()=>{expect(needsRoomPin(false,'free')).toBe(false);expect(needsRoomPin(true,'free')).toBe(true);expect(needsRoomPin(false,'pin')).toBe(true)});
+  test('confirm rejects offline',()=>expect(recheckFutureSlot(valid,scenarioRoom('offline'),DEMO_HOURS,[])).toBe('offline'));
+  test('confirm rejects revoked permission',()=>expect(recheckFutureSlot(valid,scenarioRoom('server-disabled'),DEMO_HOURS,[])).toBe('not-allowed'));
+  test('fresh conflicting meeting prevents success',()=>expect(recheckFutureSlot(valid,scenarioRoom('free'),DEMO_HOURS,[{...valid,id:'new'}])).toBe('conflict'));
+});
