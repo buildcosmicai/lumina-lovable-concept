@@ -4,29 +4,13 @@ import { ChevronLeft, ChevronRight, MapPin, Users, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { meetingTime, type MeetingEvent } from '@/lib/meeting-rooms';
 import type { PanelRoom } from '@/lib/room-booking';
+import { BOOKING_TODAY, futureAgenda } from '@/lib/future-booking';
+import { useFutureBookings } from '@/lib/use-future-bookings';
 
-const TODAY = new Date(2026, 10, 4, 12); // Wednesday, 4 November 2026 — matches the panel sample
+const TODAY = BOOKING_TODAY;
 const IDLE_CLOSE_MS = 45_000;
 const REFRESH_MS = 300_000;
-
-type AgendaEvent = { start: number; end: number; title: string; organizer: string; panelBooked?: boolean };
-
-function agendaFor(offset: number, room: PanelRoom): AgendaEvent[] {
-  if (offset === 0) {
-    const events: AgendaEvent[] = [];
-    if (room.current) events.push({ start: room.current.start, end: room.current.end, title: room.current.title, organizer: room.current.organizer, panelBooked: room.panelBooked });
-    events.push({ start: room.next, end: room.next + 45, title: 'Creative workshop', organizer: 'Taylor Brooks' });
-    events.push({ start: 960, end: 1005, title: 'Leadership review', organizer: 'Sam Rivera' });
-    return events.sort((a, b) => a.start - b.start);
-  }
-  const day = addDays(TODAY, offset);
-  if (day.getDay() === 0 || day.getDay() === 6) return [];
-  const sets: AgendaEvent[][] = [
-    [{ start: 540, end: 585, title: 'Design sync', organizer: 'Alex Morgan' }, { start: 720, end: 780, title: 'Product roadmap', organizer: 'Jamie Chen' }, { start: 900, end: 960, title: 'Creative workshop', organizer: 'Taylor Brooks' }],
-    [{ start: 600, end: 660, title: 'Customer review', organizer: 'Sam Rivera' }, { start: 840, end: 900, title: 'Sprint planning', organizer: 'Alex Morgan' }],
-  ];
-  return sets[offset % sets.length] ?? [];
-}
+type AgendaEvent = { start: number; end: number; title: string; organizer: string; private?: boolean; panelBooked?: boolean };
 
 function useIdleClose(onClose: () => void) {
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -49,6 +33,7 @@ function useRefreshTick(online: boolean) {
 }
 
 export function BookingTimetable({ room, provider, timezone, use24h, privacy, limited, onClose }: { room: PanelRoom; provider: string; timezone: string; use24h: boolean; privacy: boolean; limited: boolean; onClose: () => void }) {
+  const { events: added } = useFutureBookings();
   const [period, setPeriod] = useState<'day' | 'week'>('day');
   const [offset, setOffset] = useState(0);
   const maxOffset = limited ? 1 : 6;
@@ -60,8 +45,8 @@ export function BookingTimetable({ room, provider, timezone, use24h, privacy, li
   const selectedDay = addDays(TODAY, offset);
   const weekDays = Array.from({ length: maxOffset + 1 }, (_, i) => addDays(TODAY, i));
   const inWindow = (day: Date) => { const diff = Math.round((day.getTime() - TODAY.getTime()) / 86_400_000); return diff >= 0 && diff <= maxOffset; };
-  const row = (event: AgendaEvent) => <article key={`${event.start}-${event.title}`} className="booking-sheet-event"><p>{time(event.start)} — {time(event.end)}</p><h3>{event.panelBooked ? 'Booked at panel' : privacy ? 'Reserved meeting' : event.title}</h3>{!event.panelBooked && !privacy && event.organizer && <small>{event.organizer}</small>}</article>;
-  const agenda = (day: Date) => { const diff = Math.round((day.getTime() - TODAY.getTime()) / 86_400_000); const events = inWindow(day) ? agendaFor(diff, room) : []; return events.length ? events.map(row) : <p className="booking-sheet-empty">No meetings scheduled.</p>; };
+  const row = (event: AgendaEvent) => <article key={`${event.start}-${event.title}`} className="booking-sheet-event"><p>{time(event.start)} — {time(event.end)}</p><h3>{privacy ? 'Busy' : event.private ? 'Reserved meeting' : event.title}</h3>{!event.panelBooked && !privacy && event.organizer && <small>{event.organizer}</small>}</article>;
+  const agenda = (day: Date) => { const diff = Math.round((day.getTime() - TODAY.getTime()) / 86_400_000); const events = inWindow(day) ? futureAgenda(diff, room, added) : []; return events.length ? events.map(row) : <p className="booking-sheet-empty">No meetings scheduled.</p>; };
   return <div className="booking-sheet" role="dialog" aria-label="Room timetable" onPointerDown={resetIdle} onKeyDown={resetIdle}>
     <header className="booking-sheet-header"><div><h2>Forum / Timetable</h2><p>Read-only agenda</p></div><Button variant="ghost" className="booking-sheet-close" aria-label="Close timetable" onClick={onClose}><X /></Button></header>
     <div className="booking-sheet-nav">

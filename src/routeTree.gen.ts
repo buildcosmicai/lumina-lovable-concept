@@ -31,6 +31,7 @@ import { Route as AssistantIndexRouteImport } from './routes/assistant.index'
 import { Route as AssistantThreadIdRouteImport } from './routes/assistant.$threadId'
 import { Route as HelpIndexRouteImport } from './routes/help.index'
 import { Route as HelpSlugRouteImport } from './routes/help.$slug'
+import { Route as RoomBookingLaterRouteImport } from './routes/room-booking_.later'
 import { Route as RoomPreviewTimetableRouteImport } from './routes/room-preview_.timetable'
 import { Route as ScreensIndexRouteImport } from './routes/screens.index'
 import { Route as ScreensScreenIdRouteImport } from './routes/screens.$screenId'
@@ -151,6 +152,11 @@ const HelpSlugRoute = HelpSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => HelpRoute,
 } as any)
+const RoomBookingLaterRoute = RoomBookingLaterRouteImport.update({
+  id: '/room-booking_/later',
+  path: '/room-booking/later',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RoomPreviewTimetableRoute = RoomPreviewTimetableRouteImport.update({
   id: '/room-preview_/timetable',
   path: '/room-preview/timetable',
@@ -220,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/api/assistant': typeof ApiAssistantRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/help/$slug': typeof HelpSlugRoute
+  '/room-booking/later': typeof RoomBookingLaterRoute
   '/room-preview/timetable': typeof RoomPreviewTimetableRoute
   '/screens/$screenId': typeof ScreensScreenIdRoute
   '/settings/integrations': typeof SettingsIntegrationsRouteWithChildren
@@ -249,6 +256,7 @@ export interface FileRoutesByTo {
   '/api/assistant': typeof ApiAssistantRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/help/$slug': typeof HelpSlugRoute
+  '/room-booking/later': typeof RoomBookingLaterRoute
   '/room-preview/timetable': typeof RoomPreviewTimetableRoute
   '/screens/$screenId': typeof ScreensScreenIdRoute
   '/settings/plan': typeof SettingsPlanRoute
@@ -282,6 +290,7 @@ export interface FileRoutesById {
   '/api/assistant': typeof ApiAssistantRoute
   '/assistant/$threadId': typeof AssistantThreadIdRoute
   '/help/$slug': typeof HelpSlugRoute
+  '/room-booking_/later': typeof RoomBookingLaterRoute
   '/room-preview_/timetable': typeof RoomPreviewTimetableRoute
   '/screens/$screenId': typeof ScreensScreenIdRoute
   '/settings/integrations': typeof SettingsIntegrationsRouteWithChildren
@@ -317,6 +326,7 @@ export interface FileRouteTypes {
     | '/api/assistant'
     | '/assistant/$threadId'
     | '/help/$slug'
+    | '/room-booking/later'
     | '/room-preview/timetable'
     | '/screens/$screenId'
     | '/settings/integrations'
@@ -346,6 +356,7 @@ export interface FileRouteTypes {
     | '/api/assistant'
     | '/assistant/$threadId'
     | '/help/$slug'
+    | '/room-booking/later'
     | '/room-preview/timetable'
     | '/screens/$screenId'
     | '/settings/plan'
@@ -378,6 +389,7 @@ export interface FileRouteTypes {
     | '/api/assistant'
     | '/assistant/$threadId'
     | '/help/$slug'
+    | '/room-booking_/later'
     | '/room-preview_/timetable'
     | '/screens/$screenId'
     | '/settings/integrations'
@@ -410,6 +422,7 @@ export interface RootRouteChildren {
   SignInRoute: typeof SignInRoute
   UsersRoute: typeof UsersRoute
   ApiAssistantRoute: typeof ApiAssistantRoute
+  RoomBookingLaterRoute: typeof RoomBookingLaterRoute
   RoomPreviewTimetableRoute: typeof RoomPreviewTimetableRoute
 }
 
@@ -569,6 +582,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HelpSlugRouteImport
       parentRoute: typeof HelpRoute
     }
+    '/room-booking_/later': {
+      id: '/room-booking_/later'
+      path: '/room-booking/later'
+      fullPath: '/room-booking/later'
+      preLoaderRoute: typeof RoomBookingLaterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/room-preview_/timetable': {
       id: '/room-preview_/timetable'
       path: '/room-preview/timetable'
@@ -725,6 +745,7 @@ const rootRouteChildren: RootRouteChildren = {
   SignInRoute: SignInRoute,
   UsersRoute: UsersRoute,
   ApiAssistantRoute: ApiAssistantRoute,
+  RoomBookingLaterRoute: RoomBookingLaterRoute,
   RoomPreviewTimetableRoute: RoomPreviewTimetableRoute,
 }
 export const routeTree = rootRouteImport
