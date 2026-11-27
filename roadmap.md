@@ -48,3 +48,6 @@
 - [x] Round 2: split busy state into panel-booked (Extend/End early) and calendar-booked (quiet note).
 - [x] Round 2: rebuild Timetable and Information as Meridian-style full-screen panels with bounded navigation and auto-close.
 - [x] Round 2: add PIN lockout after three wrong attempts with a 60-second countdown; update Android handoff.
+
+# Calendar workspace
+- [x] Build /calendar with week, rooms-by-day and month views, booking drawer, repeats, scope dialog, details card, manage calendars, add wizard, room rules, approvals and preview states.
