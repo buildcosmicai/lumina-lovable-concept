@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
-import { BookOpen, MessageSquare, Activity, CalendarDays, CreditCard, Gauge, Handshake, Images, Layers, ListVideo, Monitor, Plug, Settings, UserRound, Users } from "lucide-react";
+import { CalendarCheck, BookOpen, MessageSquare, Activity, CalendarDays, CreditCard, Gauge, Handshake, Images, Layers, ListVideo, Monitor, Plug, Settings, UserRound, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type Crumb = { label: string; to?: string };
@@ -12,7 +12,7 @@ const items = [
   { label: "Help", to: "/help", icon: BookOpen },
   { label: "AI Assistant", to: "/assistant", icon: MessageSquare },
   { label: "Control Center", to: "/control-center", icon: Gauge }, { label: "Pulse", to: "/pulse", icon: Activity },
-  { label: "Screens", to: "/screens", icon: Monitor }, { label: "Schedules", to: "/schedules", icon: CalendarDays },
+  { label: "Screens", to: "/screens", icon: Monitor }, { label: "Schedules", to: "/schedules", icon: CalendarDays }, { label: "Calendar", to: "/calendar", icon: CalendarCheck },
   { label: "Media", to: "/media", icon: Images }, { label: "Playlists", to: "/playlists", icon: ListVideo },
   { label: "Layouts", to: "/layouts", icon: Layers }, { label: "Users", to: "/users", icon: Users }, { label: "Partners", to: "/partners", icon: Handshake },
 ] as const;

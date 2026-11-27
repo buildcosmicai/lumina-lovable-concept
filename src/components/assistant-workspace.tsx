@@ -23,6 +23,7 @@ import {
   Trash2,
   UserRound,
   X,
+  CalendarCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -84,7 +85,7 @@ const nav = [
   { label: "Control Center", to: "/control-center", icon: Gauge },
   { label: "Pulse", to: "/pulse", icon: Activity },
   { label: "Screens", to: "/screens", icon: Monitor },
-  { label: "Schedules", to: "/schedules", icon: CalendarDays },
+  { label: "Schedules", to: "/schedules", icon: CalendarDays }, { label: "Calendar", to: "/calendar", icon: CalendarCheck },
   { label: "Media", to: "/media", icon: Images },
   { label: "Playlists", to: "/playlists", icon: ListVideo },
   { label: "Layouts", to: "/layouts", icon: Layers },

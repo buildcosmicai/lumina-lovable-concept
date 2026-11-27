@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useRef, useState } from "react";
 import {
-  BookOpen, MessageSquare,  Activity, AlertTriangle, CalendarDays, ChevronLeft, ChevronRight, Clock, Copy, Gauge, Images, KeyRound,
+  CalendarCheck, BookOpen, MessageSquare,  Activity, AlertTriangle, CalendarDays, ChevronLeft, ChevronRight, Clock, Copy, Gauge, Images, KeyRound,
   Layers, ListVideo, Monitor, Plus, Repeat, Settings, Sparkles, Trash2, Users, Wand2, Handshake } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -27,7 +27,7 @@ const NAV_ITEMS = [
   { label: "Control Center", icon: Gauge, to: "/control-center" as const },
   { label: "Pulse", icon: Activity, to: "/pulse" as const },
   { label: "Screens", icon: Monitor, to: "/screens" as const },
-  { label: "Schedules", icon: CalendarDays, to: "/schedules" as const },
+  { label: "Schedules", icon: CalendarDays, to: "/schedules" as const }, { label: "Calendar", icon: CalendarCheck, to: "/calendar" as const },
   { label: "Media", icon: Images, to: "/media" as const },
   { label: "Playlists", icon: ListVideo, to: "/playlists" as const },
   { label: "Layouts", icon: Layers, to: "/layouts" as const },

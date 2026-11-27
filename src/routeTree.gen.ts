@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AssistantRouteImport } from './routes/assistant'
+import { Route as CalendarRouteImport } from './routes/calendar'
 import { Route as ControlCenterRouteImport } from './routes/control-center'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as LayoutsRouteImport } from './routes/layouts'
@@ -50,6 +51,11 @@ const IndexRoute = IndexRouteImport.update({
 const AssistantRoute = AssistantRouteImport.update({
   id: '/assistant',
   path: '/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CalendarRoute = CalendarRouteImport.update({
+  id: '/calendar',
+  path: '/calendar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ControlCenterRoute = ControlCenterRouteImport.update({
@@ -208,6 +214,7 @@ const SettingsIntegrationsRoomConnectorsRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRouteWithChildren
+  '/calendar': typeof CalendarRoute
   '/control-center': typeof ControlCenterRoute
   '/help': typeof HelpRouteWithChildren
   '/layouts': typeof LayoutsRoute
@@ -241,6 +248,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/calendar': typeof CalendarRoute
   '/control-center': typeof ControlCenterRoute
   '/layouts': typeof LayoutsRoute
   '/media': typeof MediaRoute
@@ -272,6 +280,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/assistant': typeof AssistantRouteWithChildren
+  '/calendar': typeof CalendarRoute
   '/control-center': typeof ControlCenterRoute
   '/help': typeof HelpRouteWithChildren
   '/layouts': typeof LayoutsRoute
@@ -308,6 +317,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/assistant'
+    | '/calendar'
     | '/control-center'
     | '/help'
     | '/layouts'
@@ -341,6 +351,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/calendar'
     | '/control-center'
     | '/layouts'
     | '/media'
@@ -371,6 +382,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/assistant'
+    | '/calendar'
     | '/control-center'
     | '/help'
     | '/layouts'
@@ -406,6 +418,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AssistantRoute: typeof AssistantRouteWithChildren
+  CalendarRoute: typeof CalendarRoute
   ControlCenterRoute: typeof ControlCenterRoute
   HelpRoute: typeof HelpRouteWithChildren
   LayoutsRoute: typeof LayoutsRoute
@@ -440,6 +453,13 @@ declare module '@tanstack/react-router' {
       path: '/assistant'
       fullPath: '/assistant'
       preLoaderRoute: typeof AssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/calendar': {
+      id: '/calendar'
+      path: '/calendar'
+      fullPath: '/calendar'
+      preLoaderRoute: typeof CalendarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/control-center': {
@@ -729,6 +749,7 @@ const SettingsRouteWithChildren = SettingsRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AssistantRoute: AssistantRouteWithChildren,
+  CalendarRoute: CalendarRoute,
   ControlCenterRoute: ControlCenterRoute,
   HelpRoute: HelpRouteWithChildren,
   LayoutsRoute: LayoutsRoute,
